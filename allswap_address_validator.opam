@@ -1,0 +1,20 @@
+opam-version: "2.0"
+name: "allswap_address_validator"
+version: "1.0.0"
+synopsis: "Offline multi-chain cryptocurrency address, Memo/Tag, and anti-poisoning validator"
+description: "Zero-dependency OCaml library validating wallet address syntax, mandatory custodial Memo/Destination Tag routing rules (XRP, XLM, ATOM, TON, HBAR, EOS), and prefix/suffix vanity address-poisoning lookalikes across 46+ blockchains."
+maintainer: ["AllSwap Security Labs <yaobawu66@gmail.com>"]
+authors: ["AllSwap Security Labs <yaobawu66@gmail.com>"]
+license: "MIT"
+homepage: "https://allswap.io/tools/address-validator"
+doc: "https://mh185.github.io/allswap-mcp-docs/"
+bug-reports: "https://github.com/mh185/allswap-address-validator-ocaml/issues"
+depends: [
+  "ocaml" {>= "4.14.0"}
+  "dune" {>= "3.0"}
+]
+build: [
+  ["dune" "subst"] {dev}
+  ["dune" "build" "-p" name "-j" jobs "@install" "@runtest" {with-test}]
+]
+dev-repo: "git+https://github.com/mh185/allswap-address-validator-ocaml.git"
