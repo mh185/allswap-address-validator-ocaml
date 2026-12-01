@@ -1,0 +1,13 @@
+name: Release Checksums
+on:
+  release:
+    types: [published]
+jobs:
+  checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compute v1.0.0 tarball hashes
+        run: |
+          curl -sL "https://github.com/${{ github.repository }}/archive/refs/tags/${{ github.event.release.tag_name }}.tar.gz" -o release.tar.gz
+          echo "SHA256_HEX=$(sha256sum release.tar.gz | awk '{print $1}')"
+          echo "SHA512_HEX=$(sha512sum release.tar.gz | awk '{print $1}')"
